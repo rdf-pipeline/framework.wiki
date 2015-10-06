@@ -509,4 +509,4 @@ The RDF Pipeline Framework has been run on CentOS, but as of this writing we do 
 
 <a name="Troubleshooting"/>
 # Troubleshooting
-See [ https://github.com/rdf-pipeline/framework/wiki/Troubleshooting-Your-Installation Troubleshooting Your Installation ]
+See  [Troubleshooting Your Installation](https://github.com/rdf-pipeline/framework/wiki/Troubleshooting-Your-Installation)
