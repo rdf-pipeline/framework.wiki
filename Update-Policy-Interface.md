@@ -28,5 +28,3 @@ To implement an update policy, a function with the following signature must be p
 Run _thisUri's_ updatePolicy to decide whether: (a) _thisUri's_ out cache should be freshened (if true/1 is returned); or (b) the event indicated by method should be ignored (if false/0 is returned).
 
 ("Freshening" a node means: (a) checking to see whether that node's out is stale in relation to its inputs, parameters and dependsOns; and, if so (b) running that node's updater. Thus, a node's updater is not necessarily run even if _fUpdatePolicy_ returns true/1.)
-Terms - Privacy - Project Hosting Help
-Powered by Google Project Hosting 
