@@ -32,7 +32,7 @@ Before the _updaterCmd_ is invoked, the following environment variables are set:
 
 In addition to the above, an environment variable is set for each URL query parameter that is passed to a FileNode when its output is requested, provided that the query parameter matches the following perl regular expression: ^[a-z][a-zA-Z0-9_]*$ .
 
-Thus, if FileNode :foo is invoked as http://localhost/node/foo?patient=43&domain=demographics&Doctor=Clark, the following additional environment variables will be set prior to invoking the updater:
+Thus, if FileNode :foo is invoked as _http://localhost/node/foo?patient=43&domain=demographics&Doctor=Clark_, the following additional environment variables will be set prior to invoking the updater:
 ```
 export patient=43
 export domain=demographics
