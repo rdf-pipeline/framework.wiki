@@ -22,7 +22,6 @@
     * [sample-pipeline-GraphNode](#SamplePipeGraphNode)
 * [Red Hat / CentOS Notes](#RedHatCentosNotes)
 * [Troubleshooting](#Troubleshooting)
-    * [Symptoms and solutions](#SymptomsSolutions)
 
 <a name="Introduction"/>
 # Introduction
