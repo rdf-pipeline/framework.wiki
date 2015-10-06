@@ -1,0 +1,41 @@
+# Introduction
+
+A FileNode represents its state as a file. Its updater is an executable command, such as a shell script.
+
+# Details
+
+A FileNode's updater is called in one of two ways, depending on whether the p:state was explicitly set in the pipeline definition. If p:state was set, the updater is called as follows:
+```
+updaterCmd stateFile inputFiles... 
+```
+
+If p:state was not set, the updater is called as follows, writing its new state to stdout:
+```
+    updaterCmd inputFiles... > stateFile 
+```
+
+In either case:
+
+* **updaterCmd** is the command specified by p:updater, defaulting to the name of the node, possibly with a recognized file extension added.
+* **inputFiles**... are files representing the states of the nodes inputs (if any).
+* **stateFile** is the file that represents this node's state. 
+
+The first form (used when p:state is explicitly specified) allows the updaterCmd to dynamically decide whether to modify its stateFile. The second form requires updaterCmd to write a new state to stdout every time it is invoked.
+
+# Environment Variables
+
+Before the _updaterCmd_ is invoked, the following environment variables are set:
+
+* **$THIS_URI** is set to the current node's URI.
+* **$QUERY_STRING** is set to the query string of this node's latest GET request, as received from one of the node's downstream output nodes or an anonymous requester.
+* **$QUERY_STRINGS** is set to the space-separated list of $QUERY_STRINGs received from all of the node's downstream nodes. TODO: Does it include the $QUERY_STRING of an anonymous requester? 
+
+In addition to the above, an environment variable is set for each URL query parameter that is passed to a FileNode when its output is requested, provided that the query parameter matches the following perl regular expression: ^[a-z][a-zA-Z0-9_]*$ .
+
+Thus, if FileNode :foo is invoked as http://localhost/node/foo?patient=43&domain=demographics&Doctor=Clark, the following additional environment variables will be set prior to invoking the updater:
+```
+export patient=43
+export domain=demographics
+```
+
+No environment variable will be set for the Doctor query parameter, because it starts with an upper case letter. 
