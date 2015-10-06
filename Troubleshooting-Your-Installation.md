@@ -172,11 +172,14 @@ exception with a stack trace that says (among other things):
     sudo service apache2 restart
     ```
 8. **Symptom:** 500 Internal Server Error, and /var/log/apache2/error.log says:
+
     ```mkdir /var/www/cache/URI: Permission denied at /home/dbooth/rdf-pipeline/trunk/RDF-Pipeline/lib/RDF/Pipeline.pm line 2649```
 
     **Possible solution:** Group permissions may be wrong in /var/www .  Try:
+
     ```$ ls -ld /var/www/cache
 drwxrwsr-x 5 dbooth www-data 4096 Jun 30  2014 /var/www/cache```
+
     Permissions should be as shown above. Note the 's' in the permissions, indicating the [setgid](http://stackoverflow.com/questions/25286587/how-to-set-setgid-in-ubuntu) bit.
 
     The problem could also be caused if the permissions were set wrong in a regression test that you are attempting to run, because tar will try to restore those permissions when it installs the test files into /var/www in preparation for running the test.
