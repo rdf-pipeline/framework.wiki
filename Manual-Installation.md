@@ -178,7 +178,13 @@ See if it is already installed:
 java -version
 ```
 
-Installation guidance: [https://help.ubuntu.com/community/Java]
+If not installed: 
+```
+sudo apt-get update
+sudo apt-get install default-jre
+```
+
+For additional installation guidance: [https://help.ubuntu.com/community/Java]
 
 <a name="Tomcat"/>
 ## Tomcat
