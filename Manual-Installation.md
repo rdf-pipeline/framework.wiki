@@ -12,8 +12,9 @@
     * [Java](#Java)
     * [Tomcat](#Tomcat)
     * [Sesame](#Sesame)
-* [Download the RDF Pipeline Framework](#DownloadRDFPipelineFramework)
     * [Rapper](#Rapper)
+    * [Git](#Git)
+* [Download the RDF Pipeline Framework](#DownloadRDFPipelineFramework)
 * [Configuration](#Configuration)
     * [Configure apache to find the RDF Pipeline Framework](#ApacheConfigRdfPipeFrame)
     * [Specifying a master pipeline definition](#SpecMasterPipeDef)
@@ -309,6 +310,22 @@ To test sesame, you will also need to create a repository, as described below in
 ## Rapper
 
 Rapper is a part of Dave Beckett's Raptor library, and the installation of that library seems to be broken for Red Hat and CentOS, as of this writing.
+
+<a name="Git"/>
+# Git
+
+To install git: 
+
+Verify whether git is installed or not: 
+```
+git -v
+```
+
+If it is not installed, it can be installed as follows: 
+```
+sudo apt-get update
+sudo apt-get install git
+```
 
 <a name="Configuration"/>
 # Configuration
