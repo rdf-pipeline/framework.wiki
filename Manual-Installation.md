@@ -112,9 +112,16 @@ Install perl:
 ```
 sudo apt-get update
 sudo apt-get -y install perl
+$ cpan
+cpan[3]> o conf make_install_make_command 'sudo /usr/bin/make'
+cpan[4]> o conf mbuild_install_build_command 'sudo ./Build'
+cpan[5]> o conf auto_commit 1
+cpan[6]> o conf prerequisites_policy follow
+cpan[7]> exit
 # Check version:
 perl --version
 ```
+See http://learnperl.scratchcomputing.com/tutorials/configuration/#cpan_clients
 
 <a name="mod_perl2"/>
 ## mod_perl2
