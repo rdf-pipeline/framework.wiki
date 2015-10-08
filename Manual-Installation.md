@@ -249,8 +249,8 @@ Sesame will use two components: the sesame server, which is a SPARQL RDF store u
     # cd to your unpacked sesame directory, which may be different from this:
     cd openrdf-sesame-2.7.11
     cd war
-    cp *.war /var/lib/tomcat7/webapps
-    service tomcat7 restart
+    sudo cp *.war /var/lib/tomcat7/webapps
+    sudo service tomcat7 restart
     ```
 
 3. After installation of both sesame and openrdf-workbench, open a browser and tell the workbench where the sesame server is. Assuming they are both installed on localhost:8080, browse to [http://localhost:8080/openrdf-workbench/repositories/NONE/server] and change the server to [http://localhost:8080/openrdf-sesame] (unless you deployed tomcat on a different port).
