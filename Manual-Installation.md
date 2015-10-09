@@ -314,10 +314,12 @@ tests and other pipeline software without file permission errors.
     sudo usermod -a -G www-data <your username>
     ```
 
-2. set the guid permissions for /var/www
+2. set the  permissions for /var/www
     ```
     cd /var
     sudo chmod -R 4775 www 
+    sudo chgrp www-data www
+    sudo chown www-data www
     ```
     
 3. clean up for a fresh directory
