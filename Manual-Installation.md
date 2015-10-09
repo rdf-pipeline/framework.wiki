@@ -302,7 +302,38 @@ To test sesame, you will also need to create a repository, as described below in
 <a name="Configuration"/>
 # Configuration
 
-## 
+<a name="SetPermissions"/>
+## Set permissions
+
+# Setting Pipeline Permissions
+
+Make the file and directory permission modifications to all your user account to run
+tests and other pipeline software without file permission errors.
+
+1. Add your user to www-data group
+    ```
+    sudo usermod -a -G www-data <your username>
+    ```
+
+2. set the guid permissions for /var/www
+    ```
+    cd /var
+    sudo chmod -R 4775 www 
+    ```
+    
+3. clean up for a fresh directory
+    ```
+    sudo rm -rf /var/www/* 
+    ```
+    
+4. set the umask for apache 
+    ```
+    sudo vi /etc/init.d/apache2
+    Add this line: 
+    umask 002
+    save it
+    sudo service apache restart
+    ```
 
 <a name="ApacheConfigRdfPipeFrame"/>
 ## Configure apache to find the RDF Pipeline Framework
