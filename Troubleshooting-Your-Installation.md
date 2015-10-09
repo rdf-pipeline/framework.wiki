@@ -43,6 +43,7 @@ Tips:
             HELLO WORLD!
             Goodbye
             ```
+        *  The files in /etc/apache2/site-enabled/ need a .conf extension
 
     * **Other possible diagnoses:**
         * mod_perl2 may not be configured correctly.
