@@ -10,10 +10,10 @@
     * [libxml-namespacefactory-perl (for perl package XML:: )](#libxmlNsPerl)
     * [cwm](#cwm)
     * [Java](#Java)
+    * [Git](#Git)
     * [Tomcat](#Tomcat)
     * [Sesame](#Sesame)
     * [Rapper](#Rapper)
-    * [Git](#Git)
 * [Download the RDF Pipeline Framework](#DownloadRDFPipelineFramework)
 * [Configuration](#Configuration)
     * [Configure apache to find the RDF Pipeline Framework](#ApacheConfigRdfPipeFrame)
@@ -194,6 +194,22 @@ sudo apt-get install default-jre
 
 For additional installation guidance: [https://help.ubuntu.com/community/Java]
 
+<a name="Git"/>
+# Git
+
+To install git: 
+
+Verify whether git is installed or not: 
+```
+git -v
+```
+
+If it is not installed, it can be installed as follows: 
+```
+sudo apt-get update
+sudo apt-get install git
+```
+
 <a name="Tomcat"/>
 ## Tomcat
 
@@ -279,90 +295,46 @@ To test sesame, you will also need to create a repository, as described below in
 
 2. Download the RDF Pipeline Framework project from github:
     ```
-    cd /home/dbooth/rdf-pipeline/trunk/
-    git clone https://github.com/dbooth-boston/rdf-pipeline.git .
+    cd $HOME
+    git clone https://github.com/rdf-pipeline/framework.git rdf-pipeline
     ```
 
 3. Download required Perl modules. This will dynamically determine the list of perl modules needed, and then download them:
     ```
-    # First look for perl programs in tools:
-    cd /home/dbooth/rdf-pipeline/trunk/
-    TOOLS=`find tools -type f -print | perl -n -e 'chomp; print "$_\n" if !system("file $_ | grep -q -i perl")'`
-    # If desired, you can see what programs it found: echo $TOOLS
-    # Now scan for module names used in perl programs or modules.
-    # Apache2::Const is omitted because it is already installed in mod_perl2.
-    MODULES=`cat RDF-Pipeline/lib/RDF/Pipeline.pm RDF-Pipeline/lib/RDF/Pipeline/* $TOOLS |grep -P '^(use|require) ' | perl -p -e 's/^.*? //; s/[ ;].*$//; s/^[0-9].*//; s/^(strict|warnings)$//; s/^RDF::Pipeline.*//; s/^(Apache2::Const)$//' | sort -u`
-    # echo $MODULES
-    # Download and install them, which can take 10-20 minutes, and will
-    # ask for your sudo root password.  The PERL_MM_USE_DEFAULT variable
-    # tells cpan to use the default instead of prompting to install each of
-    # the dependencies.
-    export PERL_MM_USE_DEFAULT=1
-    cpan $MODULES
+    cd $HOME/rdf-pipeline/scripts
+    ./get_perl_modules.sh
     ```
 
-    If this one was missed, install it:
-    ```
-    cpan RDF::Helper::Constants
-    ```
+    This will take 10-20 minutes on a good network connection.
 
-<a name="Rapper"/>
-## Rapper
-
-Rapper is a part of Dave Beckett's Raptor library, and the installation of that library seems to be broken for Red Hat and CentOS, as of this writing.
-
-<a name="Git"/>
-# Git
-
-To install git: 
-
-Verify whether git is installed or not: 
-```
-git -v
-```
-
-If it is not installed, it can be installed as follows: 
-```
-sudo apt-get update
-sudo apt-get install git
-```
 
 <a name="Configuration"/>
 # Configuration
 
+## 
+
 <a name="ApacheConfigRdfPipeFrame"/>
 ## Configure apache to find the RDF Pipeline Framework
 
-1. Edit /etc/apache2/sites-available/default . In the beginning, after the <VirtualHost *:80> line, add these lines:
+1. Configure the apache defaults
+    * Edit /etc/apache2/envvars.  Search for APACHE_LOG_DIR.  Below that line add these lines:
     ```
-    PerlRequire /home/dbooth/rdf-pipeline/trunk/startup.pl
-    <Location /node/>
-        SetHandler perl-script
-        PerlResponseHandler  RDF::Pipeline
-        # Debugging output is logged to /tmp/rdf-pipeline-log.txt 
-        # If you want more detailed debugging output, uncomment
-        # the following line and comment out the one after it:
-        PerlSetEnv RDF_PIPELINE_DEBUG $DEBUG_CHANGES
-        # PerlSetEnv RDF_PIPELINE_DEBUG $DEBUG_DETAILS
-    </Location>
+    export RDF_PIPELINE_HOME=_your home directory_/rdf-pipeline
+    export RDF_PIPELINE_PERL_REQ=${RDF_PIPELINE_HOME}/startup.pl
     ```
 
-2. Modify the "<Directory /var/www/>" section like this:
+    * Set the 000-default configuration:
     ```
-        <Directory /var/www/>
-                Options Indexes FollowSymLinks MultiViews
-                AllowOverride None
-                Order allow,deny
-                allow from all
-             ####### Add these lines for the RDF Pipeline Framework:
-                Options +ExecCGI
-                AddHandler cgi-script .cgi .pl
-                # 1/31/12: dbooth: Prevent ETags from including inode info,
-                # as explained in issue #13:
-                # http://code.google.com/p/rdf-pipeline/issues/detail?id=13
-                FileETag MTime Size
-             #######
-        </Directory>
+    cd /etc/apache2/sites-available
+    sudo mv 000-default.conf 000-default.conf.orig
+    sudo cp $HOME/rdf-pipeline/apache2-config/000-default 000-default.conf
+    ```
+
+    * Link the sites-enabled to sites-available
+    ```
+    cd /etc/apache2
+    sudo mv sites-enabled sites-enabled.orig
+    sudo ln -s sites-available sites-enabled
     ```
 
 3. Enable perl in apache:
