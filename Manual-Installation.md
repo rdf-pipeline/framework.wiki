@@ -16,7 +16,8 @@
     * [Rapper](#Rapper)
 * [Download the RDF Pipeline Framework](#DownloadRDFPipelineFramework)
 * [Configuration](#Configuration)
-    * [Configure apache to find the RDF Pipeline Framework](#ApacheConfigRdfPipeFrame)
+    * [Set Permissions](#SetPermissions)
+    * [Enable Apache RDF Pipeline Framework Lookup](#ApacheConfigRdfPipeFrame)
     * [Specifying a master pipeline definition](#SpecMasterPipeDef)
 * [Test your installation](#TestInstallation)
     * [sample-pipeline-FileNode](#SamplePipeFileNode)
@@ -305,8 +306,6 @@ To test sesame, you will also need to create a repository, as described below in
 <a name="SetPermissions"/>
 ## Set permissions
 
-# Setting Pipeline Permissions
-
 Make the file and directory permission modifications to all your user account to run
 tests and other pipeline software without file permission errors.
 
@@ -336,7 +335,7 @@ tests and other pipeline software without file permission errors.
     ```
 
 <a name="ApacheConfigRdfPipeFrame"/>
-## Configure apache to find the RDF Pipeline Framework
+## Enable Apache RDF Pipeline Framework Lookup
 
 1. Configure the apache defaults
     * Edit /etc/apache2/envvars.  Search for APACHE_LOG_DIR.  Below that line add these lines:
