@@ -284,16 +284,7 @@ To test sesame, you will also need to create a repository, as described below in
 <a name="DownloadRDFPipelineFramework"/>
 # Download the RDF Pipeline Framework
 
-1. Create the installation directory. At present, the RDF Pipeline Framework MUST be installed to /home/dbooth/rdf-pipeline/trunk/ . (See issue #82: [http://code.google.com/p/rdf-pipeline/issues/detail?id=82] .) Make the directory and set the ownership -- it may be owned by any user as long as the apache user (usually www-data) has read and execute permission:
-    ```
-    sudo mkdir -p /home/dbooth/rdf-pipeline/trunk/
-    # NOTE: If necessary, you should modify the following chown command 
-    # to specify the appropriate user and group on your system:
-    sudo chown -R $USER':'$USER /home/dbooth
-    cd /home/dbooth/rdf-pipeline/trunk/
-    ```
-
-2. Download the RDF Pipeline Framework project from github:
+1. Download the RDF Pipeline Framework project from github:
     ```
     cd $HOME
     git clone https://github.com/rdf-pipeline/framework.git rdf-pipeline
@@ -319,7 +310,7 @@ To test sesame, you will also need to create a repository, as described below in
 1. Configure the apache defaults
     * Edit /etc/apache2/envvars.  Search for APACHE_LOG_DIR.  Below that line add these lines:
     ```
-    export RDF_PIPELINE_HOME=_your home directory_/rdf-pipeline
+    export RDF_PIPELINE_HOME=<your home directory>/rdf-pipeline
     export RDF_PIPELINE_PERL_REQ=${RDF_PIPELINE_HOME}/startup.pl
     ```
 
