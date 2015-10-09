@@ -331,7 +331,7 @@ tests and other pipeline software without file permission errors.
     Add this line: 
     umask 002
     save it
-    sudo service apache restart
+    sudo service apache2 restart
     ```
 
 <a name="ApacheConfigRdfPipeFrame"/>
@@ -419,7 +419,7 @@ The sample-pipeline-FileNode pipeline can be used to test the most basic functio
 
 3. If you didn't already, set $PATH and other environment variables so that you can run pipeline commands such as flushing the cache:
     ```
-    cd /home/dbooth/rdf-pipeline/trunk
+    cd $HOME/rdf-pipeline
     . set_env.sh
     ```
 
