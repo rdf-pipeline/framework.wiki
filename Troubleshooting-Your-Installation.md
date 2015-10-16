@@ -196,5 +196,5 @@ drwxrwsr-x 2 dbooth   www-data 4096 Oct 16 02:28 test```
 
     **Possible solution 2:** The problem could also be caused if the permissions were set wrong in a regression test that you are attempting to run, because tar will try to restore those permissions when it installs the test files into /var/www in preparation for running the test.
 
-    **Possible solution 3:** The problem also could be that umask is not being set when apache2 starts.  Check the installation instructions for setting umask.
+    **Possible solution 3:** The problem also could be that umask is not being set when apache2 starts.  Check the [installation instructions](https://github.com/rdf-pipeline/framework/wiki/Manual-Installation) for setting umask.
 
