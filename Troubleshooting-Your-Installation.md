@@ -172,8 +172,7 @@ exception with a stack trace that says (among other things):
     sudo chown -R tomcat7:tomcat7 /usr/share/tomcat7
     sudo service apache2 restart
     ```
-8. **Symptom:** 500 Internal Server Error / Permission denied.
-    /var/log/apache2/error.log says:
+8. **Symptom:** 500 Internal Server Error / Permission denied.  Permission error occurs when testing, or     /var/log/apache2/error.log says:
 
     ```mkdir /var/www/cache/URI: Permission denied at /home/dbooth/rdf-pipeline/trunk/RDF-Pipeline/lib/RDF/Pipeline.pm line 2649```
 
