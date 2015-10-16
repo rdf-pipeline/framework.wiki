@@ -177,11 +177,24 @@ exception with a stack trace that says (among other things):
 
     ```mkdir /var/www/cache/URI: Permission denied at /home/dbooth/rdf-pipeline/trunk/RDF-Pipeline/lib/RDF/Pipeline.pm line 2649```
 
-    **Possible solution:** Group permissions may be wrong in /var/www .  Try:
+    **Possible solution 1:** Group permissions may be wrong in /var/www .  Permissions should be:
 
-    ```$ ls -ld /var/www/cache
-drwxrwsr-x 5 dbooth www-data 4096 Jun 30  2014 /var/www/cache```
+    ```$ ls -ld /var/www
+drwxrwsr-x 7 www-data www-data 4096 Oct 16 02:28 /var/www
+$ ls -ld /var/www/cache
+drwxrwsr-x 5 dbooth www-data 4096 Jun 30  2014 /var/www/cache
+$ ls -l /var/www
+total 32
+drwxrwsr-x 4 www-data www-data 4096 Oct 16 02:28 cache
+-rw-rw-r-- 1 dbooth   www-data 9326 Oct 16 00:45 favicon.ico
+drwxrwsr-x 3 www-data www-data 4096 Oct 16 02:28 lm
+drwxrwsr-x 2 dbooth   www-data 4096 Oct 16 00:45 node
+drwxrwsr-x 2 dbooth   www-data 4096 Oct 16 00:45 ont
+drwxrwsr-x 2 dbooth   www-data 4096 Oct 16 02:28 test```
 
-    Permissions should be as shown above. Note the 's' in the permissions, indicating the [setgid](http://stackoverflow.com/questions/25286587/how-to-set-setgid-in-ubuntu) bit.
+    Note: (a) the 's' in the permissions, indicating the [setgid](http://stackoverflow.com/questions/25286587/how-to-set-setgid-in-ubuntu) bit; and (b) all files and directories under /var/www are group writeable.
 
-    The problem could also be caused if the permissions were set wrong in a regression test that you are attempting to run, because tar will try to restore those permissions when it installs the test files into /var/www in preparation for running the test.
+    **Possible solution 2:** The problem could also be caused if the permissions were set wrong in a regression test that you are attempting to run, because tar will try to restore those permissions when it installs the test files into /var/www in preparation for running the test.
+
+    **Possible solution 3:** The problem also could be that umask is not being set when apache2 starts.  Check the installation instructions for setting umask.
+
