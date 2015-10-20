@@ -149,7 +149,7 @@ If you make a code change that affects the output of all (or several) tests, suc
 * filter-expected.perl
 * filter-actual.perl 
 
-These scripts are run by run-test.perl on a copy of each of the expected and actual files. These copies are in /tmp/rdfp/nnnn/ (where nnnn is the test name). **After the global changes have been verified and accepted, these scripts should be modified back to being no-ops**.
+These scripts are run by run-test.perl on a copy of each of the expected and actual files, which will be in /tmp/rdfp/nnnn/ (where nnnn is the test name).  Initially these scripts should merely be a copy of filter-ORIGINAL.perl .   **After the global changes have been verified and accepted, these scripts should be modified back to being no-ops** by reverting them to be the same as filter-ORIGINAL.perl .  
 
 In addition, when tests are run by run-test.perl, the concatenated diffs of all tests that it runs are written to /tmp/rdfp/diffs.txt, so that you can quickly view all differences (after filtering through filter-expected.perl and filter-actual.perl).
 
