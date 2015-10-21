@@ -296,7 +296,7 @@ The <a href="https://github.com/seebi/rdf.sh">RDF shell</a> and the libraries on
 
     Note that the dpkg install may fail initially since some dependencies will be missing until the install brings them all in.  This will bring in roquet, and rapper.   The RDF shell author also recommends bringing in <a href="http://zsh.sourceforge.net/">zsh</a> for auto completion.
 
-There <a href="http://librdf.org/">Redlands RDF framework</a> provides some other useful RDF libraries too.
+The <a href="http://librdf.org/">Redlands RDF framework</a> provides some other useful RDF libraries too.
 
 <a name="DownloadRDFPipelineFramework"/>
 # Download the RDF Pipeline Framework
