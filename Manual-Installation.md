@@ -363,7 +363,13 @@ tests and other pipeline software without file permission errors.
     sudo cp $HOME/rdf-pipeline/apache2-config/envvars-ubuntu-14.04 envvars
     ```
 
-    * Edit /etc/apache2/envvars.  Search for the line that reads _export RDF_PIPELINE_DEV_DIR="<your RDF Pipeline checkout dir here>"_ and replace the text in angle brackets with your pdf pipeline path e.g., /home/<your user>/rdf-pipeline.
+    * Edit /etc/apache2/envvars.  
+        * Search for the line that reads 
+            ```
+            export RDF_PIPELINE_DEV_DIR="<your RDF Pipeline checkout dir here>"
+            ````
+
+        * Replace the text in angle brackets with your pdf pipeline path e.g., /home/<your user>/rdf-pipeline.
 
     * Set the 000-default configuration:
     ```
