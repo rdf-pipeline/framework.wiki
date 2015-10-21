@@ -369,7 +369,7 @@ tests and other pipeline software without file permission errors.
             export RDF_PIPELINE_DEV_DIR="<your RDF Pipeline checkout dir here>"
             ````
 
-        * Replace the text in angle brackets with your pdf pipeline path e.g., /home/<your user>/rdf-pipeline.
+        * Replace the text in angle brackets with your pdf pipeline path e.g., ```/home/<your user>/rdf-pipeline.```
 
     * Set the 000-default configuration:
     ```
