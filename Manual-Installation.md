@@ -437,7 +437,7 @@ The sample-pipeline-FileNode pipeline can be used to test the most basic functio
     rm -r /var/www/node
     ```
 
-2. Change to the RDF Pipeline Framework's installation directory, copy the sample pipeline into the apache2 web server directory, make it owned by the apache user, and restart apache. As root:
+2. As root, change to the RDF Pipeline Framework's installation directory and copy the sample pipeline to the web server directory:
     ```
     cp -rp doc/sample-pipeline-FileNode/www/* /var/www
     ```
