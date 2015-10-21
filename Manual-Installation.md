@@ -13,7 +13,7 @@
     * [Git](#Git)
     * [Tomcat](#Tomcat)
     * [Sesame](#Sesame)
-    * [Rapper](#Rapper)
+    * [RDF Shell](#RdfShell)
 * [Download the RDF Pipeline Framework](#DownloadRDFPipelineFramework)
 * [Configuration](#Configuration)
     * [Set Permissions](#SetPermissions)
@@ -282,8 +282,8 @@ Sesame will use two components: the sesame server, which is a SPARQL RDF store u
 
 To test sesame, you will also need to create a repository, as described below in the section on testing.
 
-<a name="RDF Tools"/>
-## RDF Tools
+<a name="RdfShell"/>
+## RDF Shell
 
 The RDF shell and the libraries on which it builds provides a helpful suite of tools for RDF development and testing.  To install: 
 
@@ -293,7 +293,7 @@ The RDF shell and the libraries on which it builds provides a helpful suite of t
     sudo dpkg -i /path/to/your/rdf.sh_X.Y_all.deb
     sudo apt-get -f install
     ```
-    Note that the dpkg install may fail initially since some dependencies will be missing until the install brings them all in. 
+    Note that the dpkg install may fail initially since some dependencies will be missing until the install brings them all in.  This will bring in zsh and a number of the <a href="http://librdf.org/">Redlands RDF framework</a> components.
 
 <a name="DownloadRDFPipelineFramework"/>
 # Download the RDF Pipeline Framework
