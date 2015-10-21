@@ -440,7 +440,6 @@ The sample-pipeline-FileNode pipeline can be used to test the most basic functio
 2. Change to the RDF Pipeline Framework's installation directory, copy the sample pipeline into the apache2 web server directory, make it owned by the apache user, and restart apache. As root:
     ```
     cp -rp doc/sample-pipeline-FileNode/www/* /var/www
-    chown -R www-data:www-data /var/www
     service apache2 restart
     ```
 
@@ -489,13 +488,7 @@ The sample-pipeline-GraphNode pipeline can be used to test the RDF Pipeline Fram
     ##################################################################
     ```
 
-4. Make sure _/var/www_ is owned by the apache user, and restart apache. As root:
-    ```
-    chown -R www-data:www-data /var/www
-    service apache2 restart
-    ```
-
-5. Create a sesame repository. Assuming you have installed sesame and the openrdf-workbench at _localhost:8080_, browse to [http://localhost:8080/openrdf-workbench/repositories/NONE/repositories] to see your current repositories. Create one called "rdf-pipeline-test": _http://localhost:8080/openrdf-workbench/repositories/NONE/create_ Specify:
+4. Create a sesame repository. Assuming you have installed sesame and the openrdf-workbench at _localhost:8080_, browse to [http://localhost:8080/openrdf-workbench/repositories/NONE/repositories] to see your current repositories. Create one called "rdf-pipeline-test": _http://localhost:8080/openrdf-workbench/repositories/NONE/create_ Specify:
     * Type: In Memory Store
     * ID: rdf-pipeline-test
     * Title: Test of RDF Pipeline Framework 
@@ -506,13 +499,13 @@ The sample-pipeline-GraphNode pipeline can be used to test the RDF Pipeline Fram
 
     Click Create.
 
-6. Set $PATH and other environment variables so that you can run pipeline commands such as flushing the cache:
+5. Set $PATH and other environment variables so that you can run pipeline commands such as flushing the cache:
     ```
     cd /home/dbooth/rdf-pipeline/trunk
     . set_env.sh
     ```
 
-7. Flush the caches and run the pipeline:
+6. Flush the caches and run the pipeline:
     ```
     flush-caches
     curl http://localhost/node/willies
@@ -520,11 +513,20 @@ The sample-pipeline-GraphNode pipeline can be used to test the RDF Pipeline Fram
 
     It should produce the following output:
     ```
-    HELLO WORLD!
-    Goodbye
+    @prefix : <http://example/> .
+    @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+    :president25 foaf:familyName "McKinley" ;
+	    foaf:givenName "Willy" .
+
+    :president27 foaf:familyName "Taft" ;
+	    foaf:givenName "Willy" .
+
+    :president42 foaf:familyName "Clinton" ;
+	    foaf:givenName "Willy" .
     ```
 
-8. (OPTIONAL) Developer performance measurement using NYTProf: In /etc/apache2/apache2.conf add:
+7. (OPTIONAL) Developer performance measurement using NYTProf: In /etc/apache2/apache2.conf add:
     ```
     ###### Perl performance profiling:
     PerlPassEnv NYTPROF
