@@ -440,7 +440,6 @@ The sample-pipeline-FileNode pipeline can be used to test the most basic functio
 2. Change to the RDF Pipeline Framework's installation directory, copy the sample pipeline into the apache2 web server directory, make it owned by the apache user, and restart apache. As root:
     ```
     cp -rp doc/sample-pipeline-FileNode/www/* /var/www
-    service apache2 restart
     ```
 
 3. If you didn't already, set $PATH and other environment variables so that you can run pipeline commands such as flushing the cache:
