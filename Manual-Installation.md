@@ -293,7 +293,10 @@ The <a href="https://github.com/seebi/rdf.sh">RDF shell</a> and the libraries on
     sudo dpkg -i /path/to/your/rdf.sh_X.Y_all.deb
     sudo apt-get -f install
     ```
-    Note that the dpkg install may fail initially since some dependencies will be missing until the install brings them all in.  This will bring in zsh, roquet, and rapper.  There <a href="http://librdf.org/">Redlands RDF framework</a> provides some other useful RDF libraries too.
+
+    Note that the dpkg install may fail initially since some dependencies will be missing until the install brings them all in.  This will bring in zsh, roquet, and rapper.  
+
+There <a href="http://librdf.org/">Redlands RDF framework</a> provides some other useful RDF libraries too.
 
 <a name="DownloadRDFPipelineFramework"/>
 # Download the RDF Pipeline Framework
@@ -353,11 +356,14 @@ tests and other pipeline software without file permission errors.
 ## Enable Apache RDF Pipeline Framework Lookup
 
 1. Configure the apache defaults
-    * Edit /etc/apache2/envvars.  Search for APACHE_LOG_DIR.  Below that line add these lines:
+    * Copy over the RDF pipeline envvars file
     ```
-    export RDF_PIPELINE_HOME=<your home directory>/rdf-pipeline
-    export RDF_PIPELINE_PERL_REQ=${RDF_PIPELINE_HOME}/startup.pl
+    cd /etc/apache2/
+    sudo mv envvars envvars.orig
+    sudo cp $HOME/rdf-pipeline/apache2-config/envvars-ubuntu-14.04 envvars
     ```
+
+    * Edit /etc/apache2/envvars.  Search for the line that reads _export RDF_PIPELINE_DEV_DIR="<your RDF Pipeline checkout dir here>"_ and replace the text in angle brackets with your pdf pipeline path e.g., /home/<your user>/rdf-pipeline.
 
     * Set the 000-default configuration:
     ```
