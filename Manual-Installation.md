@@ -532,7 +532,7 @@ The sample-pipeline-GraphNode pipeline can be used to test the RDF Pipeline Fram
     PerlModule Devel::NYTProf::Apache
     ```
 
-    The pipeline framework also writes some performance statistics to _/tmp/rdf-pipeline-timing.tsv_ , and it writes an activity log to _/tmp/rdf-pipeline-log.tsv_
+    The pipeline framework also writes some performance statistics to _/tmp/rdf-pipeline-timing.tsv_ , and it writes an activity log to _/tmp/rdf-pipeline-log.txt_
 
 <a name="RedHatCentosNotes"/>
 # Red Hat / CentOS Notes
