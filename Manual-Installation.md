@@ -13,6 +13,7 @@
     * [Git](#Git)
     * [Tomcat](#Tomcat)
     * [Sesame](#Sesame)
+    * [Raptor and rdfdiff](#rdfdiff)
     * [RDF Shell](#RdfShell)
 * [Download the RDF Pipeline Framework](#DownloadRDFPipelineFramework)
 * [Configuration](#Configuration)
