@@ -281,9 +281,31 @@ Sesame will use two components: the sesame server, which is a SPARQL RDF store u
 3. After installation of both sesame and openrdf-workbench, open a browser and tell the workbench where the sesame server is. Assuming they are both installed on localhost:8080, browse to [http://localhost:8080/openrdf-workbench/repositories/NONE/server] and change the server to [http://localhost:8080/openrdf-sesame] (unless you deployed tomcat on a different port).
 
 To test sesame, you will also need to create a repository, as described below in the section on testing.
+<a name="rdfdiff"/>
+## Raptor and rdfdiff
+
+Raptor (by Dave Beckett) provides RDF parsers and an rdfdiff utility that is used by the RDF Pipeline regression test suite to compare RDF files.  To install:
+
+1. Download the latest version of raptor from http://download.librdf.org/source/ into some directory, such as /downloads/raptor .
+    ```
+    mkdir /downloads/raptor
+    cd /downloads/raptor
+    wget 'http://download.librdf.org/source/raptor2-2.0.15.tar.gz'
+    ````
+
+2. Install it (substituting the appropriate directory instead of /downloads/raptor ):
+    ```
+    ./configure
+    make
+    make test
+    sudo make install
+    make installcheck
+    ```
+
+3. Add the utils directory to the PATH by following instructions in the <a href="https://github.com/rdf-pipeline/framework/wiki/Manual-Installation#ApacheConfigRdfPipeFrame">Apache configuration section</a>.
 
 <a name="RdfShell"/>
-## RDF Shell
+## RDF Shell (POSSIBLY OBSOLETE SECTION -- SEE rdfdiff)
 
 The <a href="https://github.com/seebi/rdf.sh">RDF shell</a> and the libraries on which it builds provides a helpful suite of tools for RDF development and testing.  To install: 
 
@@ -354,6 +376,8 @@ tests and other pipeline software without file permission errors.
 
 <a name="ApacheConfigRdfPipeFrame"/>
 ## Enable Apache RDF Pipeline Framework Lookup
+
+**TODO: Add instructions for adding raptor utils directory to PATH.  This should probably be added to the apache envvars , and scrapped from there by set_env.sh, so that all of the site customization is in envvars.**
 
 1. Configure the apache defaults
     * Copy over the RDF pipeline envvars file
