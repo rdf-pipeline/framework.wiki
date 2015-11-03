@@ -301,25 +301,9 @@ Raptor (by Dave Beckett) provides RDF parsers and an rdfdiff utility that is use
     make test
     sudo make install
     make installcheck
+    sudo cp raptor_install_dir/utils/rdfdiff /usr/local/bin/rdfdiff
     ```
-
-3. Add the utils directory to the PATH by following instructions in the <a href="https://github.com/rdf-pipeline/framework/wiki/Manual-Installation#ApacheConfigRdfPipeFrame">Apache configuration section</a>.
-
-<a name="RdfShell"/>
-## RDF Shell (POSSIBLY OBSOLETE SECTION -- SEE rdfdiff)
-
-The <a href="https://github.com/seebi/rdf.sh">RDF shell</a> and the libraries on which it builds provides a helpful suite of tools for RDF development and testing.  To install: 
-
-1. Download the package file rdf.sh_0.5_all.deb at https://github.com/seebi/rdf.sh/downloads
-2. Install the package: 
-    ```
-    sudo dpkg -i /path/to/your/rdf.sh_X.Y_all.deb
-    sudo apt-get -f install
-    ```
-
-    Note that the dpkg install may fail initially since some dependencies will be missing until the install brings them all in.  This will bring in roquet, and rapper.   The RDF shell author also recommends bringing in <a href="http://zsh.sourceforge.net/">zsh</a> for auto completion.
-
-The <a href="http://librdf.org/">Redlands RDF framework</a> provides some other useful RDF libraries too.
+3. Verify that rdfdiff is on your PATH environment variable.
 
 <a name="DownloadRDFPipelineFramework"/>
 # Download the RDF Pipeline Framework
