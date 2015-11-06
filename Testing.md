@@ -62,13 +62,13 @@ A test usually issues one or more HTTP requests against the Apache instance that
 <a name="AddingTest"/>
 # Adding a new test
 
-1. Configure a pipeline as needed for the test, so that the content of $RDF_PIPELINE_WWW_DIR reflects the    desired initial state prior to running the new test. Do not place anything in the  $RDF_PIPELINE_WWW_DIR/test directory, as that directory will be cleared just before the test is run.
+1. Configure a pipeline as needed for the test, so that the content of $RDF_PIPELINE_WWW_DIR reflects the    desired initial state prior to running the new test. Do not place anything in the  $RDF_PIPELINE_WWW_DIR/test directory, because that directory will be cleared just before the test is run.
 1. Run the command:
     ```
-    add-test.perl URL [shortDescription]
+    add-test.perl [shortDescription]
     ```
 
-    where URL is the URL to be requested from the pipeline, and shortDescription is a short bit of test to    be appended to the generated test name. This will generate a new, numbered test directory containing:
+    where URL is the URL to be requested from the pipeline, and shortDescription is a short bit of text to    be appended to the generated test name. This will generate a new, numbered test directory containing:
     * **setup-files** -- A snapshot of the current the $RDF_PIPELINE_WWW_DIR directory. You can customize   its content as appropriate, such as deleting files that are not needed in setting up for your test.
     * **test-script** -- Initial script that you can customize as needed for this test. 
     After creating the above files/directories, add-test.perl will invoke run-test.perl as described below, saving actual results in _/tmp/rdfp/nnnn/_.
@@ -78,7 +78,7 @@ A test usually issues one or more HTTP requests against the Apache instance that
         accept-test.perl [nnnn]
     ``` 
 
-    to cause the current actual result files in _/tmp/rdfp/nnnn/_ to be saved as _expected-files_. This should cause the test to pass the next time you run it. If you omit the test name nnnn, it will default to the highest numbered test, which will normally be the one you just added.
+    to cause the current actual result files in _/tmp/rdfp/nnnn/_ to be saved as _expected-files_. This should cause the test to pass the next time you run it. If you omit the test name nnnn, it will default to the last test you ran using run-test.perl .
 
 <a name="RunningTest"/>
 # Running a test
