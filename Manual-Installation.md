@@ -362,7 +362,7 @@ tests and other pipeline software without file permission errors.
 <a name="ApacheConfigRdfPipeFrame"/>
 ## Enable Apache RDF Pipeline Framework Lookup
 
-**TODO: Add instructions for adding raptor utils directory to PATH.  This should probably be added to the apache envvars , and scrapped from there by set_env.sh, so that all of the site customization is in envvars.**
+**TODO: Add instructions for adding raptor utils directory to PATH.  This should probably be added to the apache envvars , and scraped from there by set_env.sh, so that all of the site customization is in envvars.**
 
 1. Configure the apache defaults
     * Copy over the RDF pipeline envvars file
