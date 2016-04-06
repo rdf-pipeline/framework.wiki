@@ -1,3 +1,6 @@
+# Prerequisites
+* [Installation](https://github.com/rdf-pipeline/framework/wiki/Manual-Installation)
+
 # Your first pipeline
 
 A good starting point for your first pipeline is to copy and modify the example described in "RDF Pipeline Framework - Introduction". You can use the curl command to invoke and look at the output from each node in the pipeline, modify the input files, and see what updaters have fired by watching the log file:
