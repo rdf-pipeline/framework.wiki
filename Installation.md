@@ -329,6 +329,8 @@ Raptor (by Dave Beckett) provides RDF parsers and an rdfdiff utility that is use
 <a name="SetPermissions"/>
 ## Set permissions
 
+See also: [Setting Pipeline Permissions](https://github.com/rdf-pipeline/framework/wiki/Setting-Pipeline-Permissions)
+
 Make the file and directory permission modifications to all your user account to run
 tests and other pipeline software without file permission errors.
 
