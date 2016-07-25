@@ -1,5 +1,5 @@
 # Prerequisites
-* [Installation](https://github.com/rdf-pipeline/framework/wiki/Manual-Installation)
+* [Installation](https://github.com/rdf-pipeline/framework/wiki/Installation)
 
 # Your first pipeline
 
