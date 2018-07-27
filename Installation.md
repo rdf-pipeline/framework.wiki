@@ -301,7 +301,9 @@ Raptor (by Dave Beckett) provides RDF parsers and an rdfdiff utility that is use
     make test
     sudo make install
     make installcheck
-    sudo cp raptor_install_dir/utils/rdfdiff /usr/local/bin/rdfdiff
+    # This next step is to put it into your path.
+    # Be sure to make a symbolic link -- copying the file DOES NOT WORK:
+    sudo ln -s /raptor_install_dir/utils/rdfdiff /usr/local/bin/rdfdiff
     ```
 3. Verify that rdfdiff is on your PATH environment variable.
 
