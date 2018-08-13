@@ -46,9 +46,9 @@ DESCRIPTION
        Template variables are declared within a template using lines like
        this:
 
-         #inputs ( iVar1 iVar2 ... iVarN )
-         #outputs ( oVar1 oVar2 ... oVarN )
-         #parameters ( pVar1 pVar2 ... pVarN )
+         #inputs( iVar1 iVar2 ... iVarN )
+         #outputs( oVar1 oVar2 ... oVarN )
+         #parameters( pVar1 pVar2 ... pVarN )
 
        This declares variables iVar1 ... iVarN, oVar1 ... oVarN and pVar1 ...
        pVarN for use within the template.  Values may be provided when the
@@ -203,9 +203,9 @@ DESCRIPTION
        Here is a complete template example, sample-template.txt, that
        illustrates the features:
 
-         #inputs ( $inUri Bill ${Taft} )
-         #outputs ( $outUri )
-         #parameters ( $max $min )
+         #inputs( $inUri Bill ${Taft} )
+         #outputs( $outUri )
+         #parameters( $max $min )
          Testing inputs, outputs:
            inUri: $inUri
            B_i_l_l: Bill  "Bill"  money@Bill.me
