@@ -8,6 +8,6 @@ This page lists the major tasks needed to harden the RDF Pipeline Framework for 
 * Review code and implement embedded "TODO" items
 * Fix outstanding bugs/issues
 * Invoke upstream GET/HEAD requests in parallel 
-* Add support for https and authentication and authorization
+* Add security support: https, credentials, authentication and authorization
 
 These could instead be added to the issues list with labels to group them. 
