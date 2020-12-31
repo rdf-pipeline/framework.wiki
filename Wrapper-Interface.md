@@ -100,6 +100,6 @@ For example, for a FileNode fUriToNativeName will convert a URI to the correspon
 
 In addition to specifying the functions listed above, the following properties must be set on the node type that the wrapper implements.
 
-##p:defaultContentType
+## p:defaultContentType
 
 The HTTP Content-Type to be used when serializing a node's _out_, if the p:contentType property is not set on that node. 
