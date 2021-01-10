@@ -318,7 +318,8 @@ Raptor (by Dave Beckett) provides RDF parsers and an rdfdiff utility that is use
 
 3. Download required Perl modules. This will dynamically determine the list of perl modules needed, and then download them:
     ```
-    cd $HOME/rdf-pipeline/scripts
+    # Change this directory to the "scripts" subdirectory of your Pipeline Framework installation:
+    cd rdf-pipeline/scripts
     ./get_perl_modules.sh
     ```
 
