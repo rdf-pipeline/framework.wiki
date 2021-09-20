@@ -11,6 +11,28 @@ The RDF Pipeline Framework has a few configuration parameters that are set in th
 
 The value is passed as a string literal, so in the above example, RDF_PIPELINE_DEBUG will receive the string literal '$DEBUG_CHANGES'.
 
+# Single threading
+
+Apache2 normally uses multiple processes, with each process having multiple threads.  But multi-threading seems to cause file locking (used by HashLog.pm) to not work correctly, resulting in corrupt state and deadlocks.  To prevent this problem, apache2 should be configured to use multiple processes but limit each process to a single thread, by setting `ThreadsPerChild` to `1`:
+
+```
+#### dbooth added 9/19/21:
+# Limit apache2 to one thread per process, because I am suspecting
+# problems caused by thread conflicts.
+# https://httpd.apache.org/docs/2.4/mod/worker.html
+<IfModule mpm_event_module>
+    StartServers             2
+    ThreadsPerChild          1
+    MaxConnectionsPerChild   0
+    ServerLimit              64
+    MinSpareThreads          1
+    MaxSpareThreads          1
+    MaxClients               64
+    MaxRequestWorkers        64
+</IfModule>
+```
+
+
 # Master pipeline definition
 
 When a pipeline has nodes hosted on multiple servers, by default each host must have its own pipeline definition (pipeline.ttl). To instead have all hosts read a single master pipeline definition from one host, the RDF_PIPELINE_MASTER_URI environment variable must be set in each host apache configuration file to specify the URI from which the pipeline definition should be read. If it is specified, the local pipeline.ttl will be ignored. To prevent user confusion, it is wise to delete the pipeline.ttl file from each host (except the master) if the Framework is configured to use a master.
